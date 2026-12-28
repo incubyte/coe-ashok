@@ -12,8 +12,7 @@
 | Explains how feedback is given and received at Incubyte | Yes | [Giving and receiving feedback](#giving-and-receiving-feedback) |
 | Names the five DORA metrics | Yes | [The five DORA metrics](#the-five-dora-metrics) |
 | Has Claude Code with BEE and Learn working | Yes | [Setup](#setup) |
-| Keeps the share to three minutes | | |
-
+| Keeps the share to three minutes | Yes | [Three-minute share](#three-minute-share) |
 ## Key learnings
 
 <!-- Short notes in your own words, with your own examples. -->
@@ -88,15 +87,16 @@ BEE is for spec-driven development: it works out what to build before writing th
 
 ### Three-minute share
 
-<!-- One practice from your last team you'd keep and one you'd change. Answer first, then detail. How long did it take? -->
+- **Keep:** full ownership of the code, even if I did not write it, and continuous refactoring.
+- **Change:** releasing only after all phases are finished. I would release a small working part first and get feedback.
 
 ## Reflection
 
-<!-- 3 to 6 sentences of your own. What was new? What would you do differently? How does it connect to your past work? -->
+I had used many of these practices before without knowing their names. The pod model and SBIN (Situation, Behaviour, Impact, Next) were new to me. In my past work on an ERP product, we released only after all ten phases were finished. The client then changed the requirements, sometimes so much that the architecture had to change, so we had a lot of rework. Now I see that smaller releases and earlier feedback could have reduced it. When a problem looks huge, I try to see it as easy first, because that helps me understand it. From now on, I will use the values, feedback and DORA metrics in my daily work.
 
 ## AI use
 
-<!-- Yours to write: which tools, for what, and what you corrected in their output. This starter file and the study plan were drafted with AI, so say so here. -->
+I used Claude to set up my tools, understand the topics in simple words, and draft and correct parts of these notes and my commit messages. I checked the output and got two mistakes fixed: the pod model was under the wrong heading, and the feedback articles were missing.
 
 ## Open questions
 
