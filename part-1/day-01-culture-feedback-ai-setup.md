@@ -11,7 +11,7 @@
 | Explains Incubyte values and the pod model with examples | | |
 | Explains how feedback is given and received at Incubyte | | |
 | Names the five DORA metrics | | |
-| Has Claude Code with BEE and Learn working | | |
+| Has Claude Code with BEE and Learn working | Yes | [Setup](#setup) |
 | Keeps the share to three minutes | | |
 
 ## Key learnings
@@ -30,7 +30,15 @@
 
 ### Setup
 
-<!-- Show real output: versions, and Claude Code with BEE and Learn running. Put screenshots in assets/ and embed them. Write up anything that didn't work. -->
+Before installing anything, I checked which tools were already on my laptop by running their version commands. None of them were there, so I installed JDK 21, Node 24, Angular CLI 21, Docker, IntelliJ IDEA and Claude Code, and added the BEE and Learn plugins. I followed the steps with Claude's help.
+
+BEE is for spec-driven development: it works out what to build before writing the code. Learn asks what I want to learn and build, then guides me. I ran a command from each one and both replied, as the screenshots show.
+
+![BEE and Learn installed](assets/claude-plugins-installed.png)
+
+![Learn running](assets/learn-plugin-running.png)
+
+![BEE running](assets/bee-plugin-running.png)
 
 ### Three-minute share
 
