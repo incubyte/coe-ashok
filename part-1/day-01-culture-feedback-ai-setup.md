@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | Explains Incubyte values and the pod model with examples | Yes | [Values and the pod model](#values-and-the-pod-model) || Explains how feedback is given and received at Incubyte | | |
 | Explains how feedback is given and received at Incubyte | Yes | [Giving and receiving feedback](#giving-and-receiving-feedback) |
-| Names the five DORA metrics | | |
+| Names the five DORA metrics | Yes | [The five DORA metrics](#the-five-dora-metrics) |
 | Has Claude Code with BEE and Learn working | Yes | [Setup](#setup) |
 | Keeps the share to three minutes | | |
 
@@ -56,8 +56,22 @@ I also try to think like a non-technical person, so that my words are easy to un
 - Early in my career, I was told to think, not only read. Now I don't stop at "it is working". I also ask why, what, where and when.
 ### The five DORA metrics
 
-<!-- Name each one and say what it tells you about delivery health. -->
+The DORA metrics show how fast a team delivers and how stable its releases are.
 
+**Speed**
+
+- **Change lead time:** the time from commit to production. If I commit on Monday and it goes live on Thursday, it is 3 days. A long gap can mean that work is waiting for review, testing or release.
+- **Deployment frequency:** how often we deploy, for example twice a week. Frequent deployments usually mean small changes.
+- **Failed deployment recovery time:** how fast we recover from a bad release. If it breaks at 2:00 and works again at 2:30, it is 30 minutes.
+
+**Stability**
+
+- **Change fail rate:** the share of deployments that broke something. If 2 of 20 were rolled back, it is 10%. A high number means problems are getting past our tests and reviews.
+- **Deployment rework rate:** the share of deployments that were unplanned repairs after a production incident. If 3 of 20 were repairs, it is 15%. A high number means we spend time fixing instead of building.
+
+The last two are connected: when more releases break, we usually need more repair deployments.
+
+**My view:** Deploying often is good, but not if many releases break. A team with 100 deployments and a 50% fail rate has 50 failures. A team with 50 deployments and a 10% fail rate has only 5, with almost the same number of good releases. So I would first improve the tests and reviews and keep each change small, then deploy more often.
 ## Exercises
 
 ### Setup
