@@ -1,14 +1,13 @@
 # Part 1 · Day 1 — Incubyte Culture & Feedback & AI Setup
 
-**Date completed:** YYYY-MM-DD · **Time spent:** ~<hours>
-
+**Date completed:** 2026-12-28 · **Time spent:** ~5 hours
 ## Success criteria
 
 <!-- A row with no evidence counts as not done, so write Partly or No where that's true. Link each row to a section below. -->
 
 | Criterion (copied from the planner) | Done? | Evidence (link or section below) |
 | --- | --- | --- |
-| Explains Incubyte values and the pod model with examples | Yes | [Values and the pod model](#values-and-the-pod-model) || Explains how feedback is given and received at Incubyte | | |
+| Explains Incubyte values and the pod model with examples | Yes | [Values and the pod model](#values-and-the-pod-model) |
 | Explains how feedback is given and received at Incubyte | Yes | [Giving and receiving feedback](#giving-and-receiving-feedback) |
 | Names the five DORA metrics | Yes | [The five DORA metrics](#the-five-dora-metrics) |
 | Has Claude Code with BEE and Learn working | Yes | [Setup](#setup) |
@@ -89,6 +88,7 @@ BEE is for spec-driven development: it works out what to build before writing th
 
 - **Keep:** full ownership of the code, even if I did not write it, and continuous refactoring.
 - **Change:** releasing only after all phases are finished. I would release a small working part first and get feedback.
+- - **Practice time:** 2 min 40 sec
 
 ## Reflection
 
