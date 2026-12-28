@@ -1,0 +1,17 @@
+# CoE: Java track
+
+**Name:** Ashok Subramani  
+**Track:** Engineering, Java  
+**Start date:** 2026-12-28
+
+## Days
+
+| Part | Day | Topic | File |
+| --- | --- | --- | --- |
+| 1 | 1 | Incubyte Culture & Feedback & AI Setup | [day-01](part-1/day-01-culture-feedback-ai-setup.md) |
+
+<!-- For each new day, copy day-file-template.md into the part's folder and add a row here. -->
+
+## Code
+
+Exercises and their tests are in [code/](code/), with how to run them.
