@@ -8,8 +8,8 @@
 
 | Criterion (copied from the planner) | Done? | Evidence (link or section below) |
 | --- | --- | --- |
-| Explains Incubyte values and the pod model with examples | | |
-| Explains how feedback is given and received at Incubyte | | |
+| Explains Incubyte values and the pod model with examples | Yes | [Values and the pod model](#values-and-the-pod-model) || Explains how feedback is given and received at Incubyte | | |
+| Explains how feedback is given and received at Incubyte | Yes | [Giving and receiving feedback](#giving-and-receiving-feedback) |
 | Names the five DORA metrics | | |
 | Has Claude Code with BEE and Learn working | Yes | [Setup](#setup) |
 | Keeps the share to three minutes | | |
@@ -17,11 +17,36 @@
 ## Key learnings
 
 <!-- Short notes in your own words, with your own examples. -->
-
 ### Values and the pod model
+
+**Relentless Pursuit of Quality with Pragmatism:** Build it well, but still deliver it. If a feature is due on Friday and only 70% is ready, I would release the finished, tested part, as long as the rest is not a showstopper. I would tell the stakeholders early and agree to move the other 30% to next week. Pushing untested work on Friday can break things over the weekend and cause a lot of frustration.
+
+**Extreme Ownership:** Treat the product as if it were my own. It is more than creating and closing tickets. If I am working on a piece of code, I am responsible for it, even if someone else wrote it. In my past work, I took full ownership of the code I was given instead of depending on another person, and I want to do the same here.
+
+**Proactive Collaboration:** Work across teams, not only inside my own. If a teammate doesn't know something that I know, I will help them. I have not worked with DevOps before, so I want to talk to the DevOps and platform engineers and learn how our software is built and released.
+
+**Active Pursuit of Mastery:** Keep getting better and share what I learn. Reading the documentation alone might take a day, but a teammate who already knows the topic can explain it in about an hour. So I will ask people with experience, and when I learn something new, I will share it with others too.
+
+**Give, Invite, and Act on Feedback:** Accepting criticism is not easy, but it shows me what I cannot see myself. When I help someone or finish a piece of work, I will ask for feedback and use it to improve.
+
+**Create Ecstatic Customers:** This connects to Extreme Ownership, because I care about the result and not only the ticket. If a client asks for something, I would first ask what they need it for, and suggest a simpler way if there is one.
+
+**The pod model:** An independent pod is a small team, usually 6 to 8 people, that has all the skills it needs and owns the work from start to finish.
+
+- **Working in public:** If I am blocked by a database issue, I will post it in the team channel instead of messaging one friend. If that friend doesn't know the answer, I would have to ask again, but in the channel the whole team can help.
+- **Making decisions:** To choose between two libraries, the people closest to the work compare the pros and cons, such as features, updates and support. They ask for advice, decide based on the requirement, then write down the reason and share it.
+- **Offering ideas:** A pod does not wait for the client to assign every ticket. If a client asks for a simple search on a long list, I could suggest filters by type or category, and agree on it with them before building it.
 
 ### Giving and receiving feedback
 
+At Incubyte, feedback goes in every direction: teammates, leads and clients. It should be timely, specific and respectful, and about the work, not the person.
+
+**Giving feedback:** I try to think like a non-technical person. For example, I might say: "This feature works, but someone non-technical may not understand it. Could we use simpler names and explain it in the test cases?"
+
+**Receiving feedback:** I listen, ask questions if it is not clear, and then act on it. Two examples from my past work:
+
+- My commit messages were only two or three words, like "issue fixed". After feedback, I started writing what I changed in detail.
+- Early in my career, I was told to think, not only read. Now I don't stop at "it is working". I also ask why it works, what could break it, and when and where it will be used.
 ### The five DORA metrics
 
 <!-- Name each one and say what it tells you about delivery health. -->
