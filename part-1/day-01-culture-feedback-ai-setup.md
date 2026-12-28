@@ -41,12 +41,19 @@
 
 At Incubyte, feedback goes in every direction: teammates, leads and clients. It should be timely, specific and respectful, and about the work, not the person.
 
-**Giving feedback:** I try to think like a non-technical person. For example, I might say: "This feature works, but someone non-technical may not understand it. Could we use simpler names and explain it in the test cases?"
+**Giving feedback:** First I check that I am calm and that I want to help. I ask permission and talk privately if it is difficult. Then I use SBIN. For example, to a teammate who writes very short commit messages:
 
-**Receiving feedback:** I listen, ask questions if it is not clear, and then act on it. Two examples from my past work:
+- **Situation:** "When I was reading the commit history yesterday,
+- **Behaviour:** I saw a few messages that only said 'issue fixed'.
+- **Impact:** I had to open each commit to understand what changed.
+- **Next:** Could we add one line about what changed and why?"
+
+I also try to think like a non-technical person, so that my words are easy to understand.
+
+**Receiving feedback:** I listen, do not defend myself, ask questions only to understand, and say thank you. I do not promise a change immediately. I think about it first, then act. Two examples from my past work:
 
 - My commit messages were only two or three words, like "issue fixed". After feedback, I started writing what I changed in detail.
-- Early in my career, I was told to think, not only read. Now I don't stop at "it is working". I also ask why it works, what could break it, and when and where it will be used.
+- Early in my career, I was told to think, not only read. Now I don't stop at "it is working". I also ask why, what, where and when.
 ### The five DORA metrics
 
 <!-- Name each one and say what it tells you about delivery health. -->
