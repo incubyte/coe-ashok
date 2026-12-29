@@ -9,7 +9,7 @@
 | Criterion (copied from the planner) | Done? | Evidence (link or section below) |
 | --- | --- | --- |
 | Explains OCP with a concrete example of their own | Yes | [Open Closed Principle](#open-closed-principle) · [My own OCP example](#my-own-ocp-example) |
-| Adds new behaviour through new classes without editing existing logic | No | [Theatrical Players kata](#theatrical-players-kata) · [code](../code/theatrical-players) |
+| Adds new behaviour through new classes without editing existing logic | Yes | [Theatrical Players kata](#theatrical-players-kata) · [code](../code/theatrical-players) |
 | Knows when a conditional is simpler than polymorphism | Yes | [When a plain switch is fine](#when-a-plain-switch-is-fine) |
 | Compares own design with an AI design critically | No | [My design and the AI design](#my-design-and-the-ai-design) |
 | Explains the trade-off in two minutes | No | [Two-minute talk](#two-minute-talk) |
@@ -59,7 +59,7 @@ I use classes when new types keep coming, each type has bigger logic, or the sam
 
 ### Theatrical Players kata
 
-<!-- TODO: What the kata is, in one or two lines. -->
+The kata is a small Java program that prints a bill for a theatre customer. Each kind of play has its own price and credits rule. The goal is to make a new kind of play easy to add.
 
 **Code and tests:** [code/theatrical-players](../code/theatrical-players)
 
@@ -70,11 +70,56 @@ cd code/theatrical-players
 .\gradlew.bat test
 ```
 
-**First run:** <!-- TODO: What failed, why, and how you fixed it. Then paste the real passing output. -->
+**First run:** The build failed because the kata asked for Java 22 and I have JDK 21 (`Cannot find a Java installation on your machine matching: {languageVersion=22...}`). I changed the version to 21 in `build.gradle`, and the original tests passed:
 
-**Refactoring:** <!-- TODO: Where was the type code checked? Where is your extension point now? -->
+```
+StatementPrinterTests > exampleStatement() PASSED
+StatementPrinterTests > statementWithNewPlayTypes() PASSED
 
-**New behaviour:** <!-- TODO: HTML output, history and pastoral. Which classes did you add? Did any existing code have to change? Paste the final test output. -->
+BUILD SUCCESSFUL in 7s
+```
+
+**Refactoring:** The type code was `play.type`. `StatementPrinter` checked it in two places: the `switch` for the price and an `if` for the extra comedy credits.
+
+- I moved each rule into its own class, `Tragedy` and `Comedy`, behind the `PlayType` interface. The shared credits rule is a `default` method in the interface. ([`23cf1f3`](https://github.com/incubyte/coe-ashok/commit/23cf1f3))
+- `PlayTypes` is now the only place that connects the text, such as "comedy", to a class. ([`c64a2a9`](https://github.com/incubyte/coe-ashok/commit/c64a2a9))
+- The existing tests did not change and stayed green, so the bill is still the same.
+
+Two things I noticed:
+
+- A comment in the original code said "every ten comedy attendees", but the code divides by 5. The approved bill matches the code, so the comment was wrong.
+- My first `Comedy` class returned only the extra credits and missed the shared rule. For 35 seats it gave 7 instead of 12. Claude pointed it out when reviewing my code, and I fixed it by calling the shared rule and adding the extra.
+
+**New behaviour:** I added each one test first, so the test commit comes before the code commit.
+
+| What I added | Test commit | Code commit |
+| --- | --- | --- |
+| `History` | [`d5b4c13`](https://github.com/incubyte/coe-ashok/commit/d5b4c13) | [`2896cfc`](https://github.com/incubyte/coe-ashok/commit/2896cfc) |
+| `Pastoral` | [`b7210a3`](https://github.com/incubyte/coe-ashok/commit/b7210a3) | [`378972c`](https://github.com/incubyte/coe-ashok/commit/378972c) |
+| Both types on the bill | [`f81dcda`](https://github.com/incubyte/coe-ashok/commit/f81dcda) | [`8232e0a`](https://github.com/incubyte/coe-ashok/commit/8232e0a) |
+| HTML output | [`f8bea3a`](https://github.com/incubyte/coe-ashok/commit/f8bea3a) | [`7f11188`](https://github.com/incubyte/coe-ashok/commit/7f11188) |
+
+The kata does not give prices for the new types, so these are assumptions:
+
+| Type | Base price | Extra | Credits |
+| --- | --- | --- | --- |
+| History | $350 | $8 for each seat above 25 | Shared rule |
+| Pastoral | $320 | $6 for each seat above 20 | Shared rule, plus 1 for every 10 seats |
+
+**Did existing code change?**
+
+- For history and pastoral, I only added two lines in `PlayTypes` to register them. The price rules and the printer did not change.
+- Before adding HTML, I moved the calculation out of `StatementPrinter` into `StatementCalculator`, so the text and HTML printers use the same numbers. ([`9896d6d`](https://github.com/incubyte/coe-ashok/commit/9896d6d)) After that, `HtmlStatementPrinter` was only a new class.
+- I updated the old test `statementWithNewPlayTypes`. It expected an error for history, but history is now supported, so it checks the real bill. I added `unknownPlayTypeGivesAnError` to keep the check for unknown types.
+
+**Final test results:** 10 tests, 0 failures, 0 skipped.
+
+| Test class | Tests | Failures |
+| --- | --- | --- |
+| `HistoryTest` | 3 | 0 |
+| `PastoralTest` | 3 | 0 |
+| `StatementPrinterTests` | 3 | 0 |
+| `HtmlStatementPrinterTests` | 1 | 0 |
 
 ### My own OCP example
 
@@ -103,7 +148,17 @@ OCP reduces the work of rewriting existing and dependent code. If a change to th
 
 ### My design and the AI design
 
-<!-- TODO: Where did you and BEE each put the extension points? -->
+**My design (written before I saw BEE's solution)**
+
+At first, one class did everything: it checked the play type, calculated the price and credits, and wrote the text.
+
+- **Extension point 1, play types:** the `PlayType` interface. For a new type, I create a new class and register it with one line in `PlayTypes`. The existing play classes and the printers do not change.
+- **Extension point 2, output formats:** `StatementCalculator` returns the bill as data in `Statement`. For a new format such as PDF, I create a new printer class. The calculation does not change.
+- **What I would improve:** all classes are in one package. That is enough for this small kata, but in a bigger project I would separate the play types, the data and the printers.
+
+**BEE's design**
+
+<!-- TODO after running /bee:sdd: Where did BEE put its extension points? -->
 
 - **One idea worth keeping:** <!-- TODO, with the reason -->
 - **One idea I would reject:** <!-- TODO, with the reason -->
@@ -120,7 +175,7 @@ OCP reduces the work of rewriting existing and dependent code. If a change to th
 
 ## AI use
 
-<!-- Yours to write: which tools, for what, and what you corrected in their output. Mention that Claude made this file's structure and explained the topics. -->
+<!-- Yours to write: which tools, for what, and what you corrected in their output. Mention that Claude made this file's structure, explained the topics, drafted notes from what you explained, reviewed your code, and suggested the report example, the new price rules, PlayTypes and StatementCalculator. -->
 
 ## Open questions
 
