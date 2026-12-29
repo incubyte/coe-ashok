@@ -32,7 +32,7 @@ class StatementPrinterTests {
     @Test
     void statementWithNewPlayTypes() {
         Map<String, Play> plays = Map.of(
-                "henry-v",  new Play("Henry V", "history"),
+                "henry-v", new Play("Henry V", "history"),
                 "as-like", new Play("As You Like It", "pastoral"));
 
         Invoice invoice = new Invoice("BigCo", List.of(
@@ -40,8 +40,22 @@ class StatementPrinterTests {
                 new Performance("as-like", 55)));
 
         StatementPrinter statementPrinter = new StatementPrinter();
+        var result = statementPrinter.print(invoice, plays);
+
+        verify(result);
+
+    }
+    @Test
+    void unknownPlayTypeGivesAnError() {
+        Map<String, Play> plays = Map.of(
+                "cats", new Play("Cats", "musical"));
+
+        Invoice invoice = new Invoice("BigCo", List.of(
+                new Performance("cats", 40)));
+
+        StatementPrinter statementPrinter = new StatementPrinter();
         Error error = Assertions.assertThrows(Error.class,
-            () -> statementPrinter.print(invoice, plays));
-        assertEquals("unknown type: history", error.getMessage());
+                () -> statementPrinter.print(invoice, plays));
+        assertEquals("unknown type: musical", error.getMessage());
     }
 }
