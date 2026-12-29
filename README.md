@@ -9,6 +9,7 @@
 | Part | Day | Topic | File |
 | --- | --- | --- | --- |
 | 1 | 1 | Incubyte Culture & Feedback & AI Setup | [day-01](part-1/day-01-culture-feedback-ai-setup.md) |
+| 1 | 2 | OOP Design - Open Closed Principle & Polymorphism | [day-02](part-1/day-02-ocp-polymorphism.md) |
 
 <!-- For each new day, copy day-file-template.md into the part's folder and add a row here. -->
 
