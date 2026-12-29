@@ -6,7 +6,10 @@ public class PlayTypes {
 
     private static final Map<String, PlayType> TYPES = Map.of(
             "tragedy", new Tragedy(),
-            "comedy",new Comedy()
+            "comedy", new Comedy(),
+            "history", new History(),
+            "pastoral", new Pastoral()
+
     );
 
     public static PlayType of(String type) {
