@@ -1,6 +1,6 @@
 # Part 1 · Day 2 — OOP Design - Open Closed Principle & Polymorphism
 
-**Date completed:** YYYY-MM-DD · **Time spent:** ~<hours>
+**Date completed:** 2026-12-29 · **Time spent:** ~8 hours
 
 ## Success criteria
 
@@ -11,8 +11,8 @@
 | Explains OCP with a concrete example of their own | Yes | [Open Closed Principle](#open-closed-principle) · [My own OCP example](#my-own-ocp-example) |
 | Adds new behaviour through new classes without editing existing logic | Yes | [Theatrical Players kata](#theatrical-players-kata) · [code](../code/theatrical-players) |
 | Knows when a conditional is simpler than polymorphism | Yes | [When a plain switch is fine](#when-a-plain-switch-is-fine) |
-| Compares own design with an AI design critically | No | [My design and the AI design](#my-design-and-the-ai-design) |
-| Explains the trade-off in two minutes | No | [Two-minute talk](#two-minute-talk) |
+| Compares own design with an AI design critically | Yes | [My design and the AI design](#my-design-and-the-ai-design) |
+| Explains the trade-off in two minutes | Partly | [Two-minute talk](#two-minute-talk) |
 
 ## Key learnings
 
@@ -158,28 +158,65 @@ At first, one class did everything: it checked the play type, calculated the pri
 
 **BEE's design**
 
-<!-- TODO after running /bee:sdd: Where did BEE put its extension points? -->
+I ran `/bee:sdd` on the original kata in a separate folder with the same price rules. BEE made `Play` an abstract class with one subclass per type, such as `new Tragedy("Hamlet")`. The text and HTML outputs are two methods in `StatementPrinter`.
 
-- **One idea worth keeping:** <!-- TODO, with the reason -->
-- **One idea I would reject:** <!-- TODO, with the reason -->
+**What BEE produced:** 8 Java files and 39 tests, with 0 failures. This is the main part of its design:
+
+```java
+public abstract class Play {
+    public String name;
+    public abstract int amountFor(int audience);
+    public int creditsFor(int audience) { return Math.max(audience - 30, 0); }
+}
+
+public class History extends Play {
+    public int amountFor(int audience) { return 35000 + 800 * Math.max(audience - 25, 0); }
+}
+```
+
+(Constructors are left out to keep it short.)
+
+**Comparison**
+
+| | My design | BEE's design | Better here | Why |
+| --- | --- | --- | --- | --- |
+| Play types | `PlayType` interface | Abstract `Play` class with subclasses | Equal | Both use polymorphism |
+| To add a play type | New class and one line in `PlayTypes` | Only a new class | BEE | No existing file changes |
+| Type that comes as text | `PlayTypes` turns it into a class | Needs a mapping somewhere | Mine | Data from a database or an API is text |
+| To add a format such as PDF | Only a new class | Edit `StatementPrinter` | Mine | The existing printer stays closed |
+| Calculation | Once, in `StatementCalculator` | Separate loops for the rows, the total and the credits | Mine | A change is made in one place |
+| HTML escaping | No | Yes | BEE | Special characters cannot break the page |
+| Tests | 10 | 39 | BEE | It checks both sides of every price limit |
+| Java files | 14 | 8 | BEE | Less to read for a small kata |
+
+- **One idea worth keeping:** the spec and the tests at the price limits. BEE wrote the expected results in a spec first, then tested both sides of each limit, such as 30 and 31 seats. I did not test the limits for tragedy and comedy. I also like the abstract `Play` class, because a new type needs only one new class.
+- **One idea I would reject:** the calculation inside `StatementPrinter`. It loops again for the rows, the total and the credits, and it works out each price twice. If the calculation is separate, I can change it without touching the printing.
+
+**My conclusion:** neither design is better in everything. I would combine them: my separate calculation and printers, with BEE's limit tests and HTML escaping. My HTML does not escape special characters yet, so a name like "Smith & Sons <Ltd>" could break the page.
 
 ### Two-minute talk
 
-<!-- TODO: When would you not apply OCP? -->
+**When I would not apply OCP**
 
-- **Practice time:** <!-- TODO -->
+- **Small and stable code:** a few fixed values and short cases. A plain switch is easier to read.
+- **No sign of change:** I don't add an interface for a change that nobody has asked for.
+- **Bug fixes:** if the existing code is wrong, I should change it.
+
+**The trade-off:** OCP makes new types safe to add, but it means more files to read. My design has 14 Java files, and BEE's has 8. I use OCP where I know the code will keep changing.
+
+- **Practice time:** not timed yet. I will present it in the CoE call.
 
 ## Reflection
 
-<!-- 3 to 6 sentences of your own. What was new? What would you do differently? How does it connect to your past work? -->
+I already knew polymorphism, but type codes and katas were new to me. In my past work, one changed requirement meant changing code that was already finished, because it was tightly coupled. In this kata I saw how a common interface and separate classes avoid that. I also learned to keep the calculation separate from the printing, which made the HTML output easy to add. A few times I copied code and missed a value that had to change, so next time I will review every line before I run or push it.
 
 ## AI use
 
-<!-- Yours to write: which tools, for what, and what you corrected in their output. Mention that Claude made this file's structure, explained the topics, drafted notes from what you explained, reviewed your code, and suggested the report example, the new price rules, PlayTypes and StatementCalculator. -->
+I used Claude to learn the topics, review my code, suggest parts of the structure and draft these notes from what I explained. I used BEE for the design comparison.
 
 ## Open questions
 
-<!-- Real questions for your buddy or reviewer. -->
+- When play types come from a database or an API as text, where do our projects usually keep the mapping from text to class?
 
 ## Changes after review
 
