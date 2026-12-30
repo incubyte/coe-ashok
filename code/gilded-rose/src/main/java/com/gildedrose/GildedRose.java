@@ -4,7 +4,7 @@ class GildedRose {
     private static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
     private static final String BACKSTAGE_PASSES = "Backstage passes to a TAFKAL80ETC concert";
     private static final String AGED_BRIE = "Aged Brie";
-
+    private static final String CONJURED = "Conjured";
     private static final int MAX_QUALITY = 50;
     private static final int TICKET_FASTER_INCREASE_DAYS = 10;
     private static final int TICKET_FASTEST_INCREASE_DAYS = 5;
@@ -35,6 +35,10 @@ class GildedRose {
             updateBackstagePasses(item);
             return;
         }
+        if (item.name.startsWith(CONJURED)) {
+            updateConjuredItem(item);
+            return;
+        }
 
         updateOrdinaryItem(item);
     }
@@ -59,6 +63,11 @@ class GildedRose {
         if (item.sellIn < 0) {
             item.quality = 0;
         }
+    }
+    private static void updateConjuredItem(Item item) {
+        decreaseQuality(item);
+        decreaseQuality(item);
+        item.sellIn -= 1;
     }
 
     private static void updateOrdinaryItem(Item item) {
