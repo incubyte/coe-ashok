@@ -33,7 +33,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
                 "Backstage passes to a TAFKAL80ETC concert, 0, 20, -1,0",
 
                 "'Sulfuras, Hand of Ragnaros', 0, 80, 0, 80",
-                "'Sulfuras, Hand of Ragnaros', -1, 80, -1, 80"
+                "'Sulfuras, Hand of Ragnaros', -1, 80, -1, 80",
+
+                "Conjured Mana Cake, 3, 6, 2, 4"
         })
         void updatesItemAfterOneNight(String name, int sellIn, int quality,
                                       int expectedSellIn, int expectedQuality) {
