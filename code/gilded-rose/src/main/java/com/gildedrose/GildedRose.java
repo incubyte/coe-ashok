@@ -17,7 +17,6 @@ class GildedRose {
     }
 
     private static void updateItem(Item item) {
-
         if (item.name.equals(SULFURAS)) {
             return;
         }
@@ -26,7 +25,11 @@ class GildedRose {
             updateAgedBrie(item);
             return;
         }
-        
+
+        if (item.name.equals(BACKSTAGE_PASSES)) {
+            updateBackstagePasses(item);
+            return;
+        }
 
         if (!item.name.equals(AGED_BRIE)
                 && !item.name.equals(BACKSTAGE_PASSES)) {
@@ -82,6 +85,22 @@ class GildedRose {
         item.sellIn -= 1;
         if (item.sellIn < 0 && item.quality < 50) {
             item.quality += 1;
+        }
+    }
+
+    private static void updateBackstagePasses(Item item) {
+        if (item.quality < 50) {
+            item.quality += 1;
+        }
+        if (item.sellIn < 11 && item.quality < 50) {
+            item.quality += 1;
+        }
+        if (item.sellIn < 6 && item.quality < 50) {
+            item.quality += 1;
+        }
+        item.sellIn -= 1;
+        if (item.sellIn < 0) {
+            item.quality = 0;
         }
     }
 }
