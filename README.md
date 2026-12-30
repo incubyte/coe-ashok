@@ -10,6 +10,7 @@
 | --- | --- | --- | --- |
 | 1 | 1 | Incubyte Culture & Feedback & AI Setup | [day-01](part-1/day-01-culture-feedback-ai-setup.md) |
 | 1 | 2 | OOP Design - Open Closed Principle & Polymorphism | [day-02](part-1/day-02-ocp-polymorphism.md) |
+| 1 | 3 | Refactoring Legacy Code - Gilded Rose | [day-03](part-1/day-03-refactoring-gilded-rose.md) |
 
 <!-- For each new day, copy day-file-template.md into the part's folder and add a row here. -->
 
