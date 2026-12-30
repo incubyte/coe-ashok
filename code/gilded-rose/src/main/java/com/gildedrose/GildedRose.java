@@ -40,24 +40,20 @@ class GildedRose {
     }
 
     private static void updateAgedBrie(Item item) {
-        if (item.quality < MAX_QUALITY) {
-            item.quality += 1;
-        }
+        increaseQuality(item);
         item.sellIn -= 1;
-        if (item.sellIn < 0 && item.quality < MAX_QUALITY) {
-            item.quality += 1;
+        if (item.sellIn < 0) {
+            increaseQuality(item);
         }
     }
 
     private static void updateBackstagePasses(Item item) {
-        if (item.quality < MAX_QUALITY) {
-            item.quality += 1;
+        increaseQuality(item);
+        if (item.sellIn <= TICKET_FASTER_INCREASE_DAYS) {
+            increaseQuality(item);
         }
-        if (item.sellIn <= TICKET_FASTER_INCREASE_DAYS && item.quality < MAX_QUALITY) {
-            item.quality += 1;
-        }
-        if (item.sellIn <= TICKET_FASTEST_INCREASE_DAYS && item.quality < MAX_QUALITY) {
-            item.quality += 1;
+        if (item.sellIn <= TICKET_FASTEST_INCREASE_DAYS) {
+            increaseQuality(item);
         }
         item.sellIn -= 1;
         if (item.sellIn < 0) {
@@ -66,11 +62,21 @@ class GildedRose {
     }
 
     private static void updateOrdinaryItem(Item item) {
-        if (item.quality > 0) {
-            item.quality -= 1;
-        }
+        decreaseQuality(item);
         item.sellIn -= 1;
-        if (item.sellIn < 0 && item.quality > 0) {
+        if (item.sellIn < 0) {
+            decreaseQuality(item);
+        }
+    }
+
+    private static void increaseQuality(Item item) {
+        if (item.quality < MAX_QUALITY) {
+            item.quality += 1;
+        }
+    }
+
+    private static void decreaseQuality(Item item) {
+        if (item.quality > 0) {
             item.quality -= 1;
         }
     }
