@@ -16,11 +16,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
                 "Milk, 0, 5, -1, 3",
                 "Milk, -1, 1, -2, 0",
                 "Milk, 5, 0, 4, 0",
+                "Milk, 5, -1, 4, -1",
 
                 "Aged Brie, 1, 10, 0, 11",
                 "Aged Brie, 0, 10, -1, 12",
                 "Aged Brie, 10, 50, 9, 50",
                 "Aged Brie, -1, 49, -2, 50",
+                "Aged Brie, 5, 60, 4, 60",
 
                 "Backstage passes to a TAFKAL80ETC concert, 11, 20, 10, 21",
                 "Backstage passes to a TAFKAL80ETC concert, 10, 20, 9, 22",
