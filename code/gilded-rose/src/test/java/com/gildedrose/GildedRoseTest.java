@@ -36,7 +36,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
                 "'Sulfuras, Hand of Ragnaros', -1, 80, -1, 80",
 
                 "Conjured Mana Cake, 3, 6, 2, 4",
-                "Conjured Mana Cake, 0, 6, -1, 2"
+                "Conjured Mana Cake, 0, 6, -1, 2",
+                "Conjured Mana Cake, 5, 1, 4, 0",
+                "Conjured Mana Cake, 0, 3, -1, 0"
         })
         void updatesItemAfterOneNight(String name, int sellIn, int quality,
                                       int expectedSellIn, int expectedQuality) {
