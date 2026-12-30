@@ -50,7 +50,7 @@ class GildedRose {
     private static void updateAgedBrie(Item item) {
         increaseQuality(item);
         item.sellIn -= 1;
-        if (item.sellIn < 0) {
+        if (isPastSellByDate(item)) {
             increaseQuality(item);
         }
     }
@@ -64,7 +64,7 @@ class GildedRose {
             increaseQuality(item);
         }
         item.sellIn -= 1;
-        if (item.sellIn < 0) {
+        if (isPastSellByDate(item)) {
             item.quality = 0;
         }
     }
@@ -72,7 +72,7 @@ class GildedRose {
     private static void degradeItem(Item item, int dailyLoss) {
         decreaseQuality(item, dailyLoss);
         item.sellIn -= 1;
-        if (item.sellIn < 0) {
+        if (isPastSellByDate(item)) {
             decreaseQuality(item, dailyLoss);
         }
     }
@@ -87,5 +87,9 @@ class GildedRose {
         if (item.quality > 0) {
             item.quality = Math.max(0, item.quality - amount);
         }
+    }
+
+    private static boolean isPastSellByDate(Item item) {
+        return item.sellIn < 0;
     }
 }
