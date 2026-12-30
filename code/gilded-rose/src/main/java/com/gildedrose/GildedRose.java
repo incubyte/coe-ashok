@@ -65,9 +65,13 @@ class GildedRose {
         }
     }
     private static void updateConjuredItem(Item item) {
+        decreaseQuality(item);       // Part 1: lose 2
         decreaseQuality(item);
-        decreaseQuality(item);
-        item.sellIn -= 1;
+        item.sellIn -= 1;            // one day passes
+        if (item.sellIn < 0) {       // has the date passed?
+            decreaseQuality(item);   // Part 2: lose 2 more
+            decreaseQuality(item);
+        }
     }
 
     private static void updateOrdinaryItem(Item item) {
