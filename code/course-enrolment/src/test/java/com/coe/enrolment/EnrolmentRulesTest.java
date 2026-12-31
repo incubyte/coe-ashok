@@ -12,6 +12,7 @@ class EnrolmentRulesTest {
     private final EnrolmentRules rules = new EnrolmentRules();
 	private final Course java = new Course("JAVA", 30, Set.of());
 	private final Course angular = new Course("ANGULAR", 30, Set.of());
+    private final Course springBoot = new Course("SPRING_BOOT", 30, Set.of("JAVA"));
 
     @Test
     void rejectsAStudentWhoIsAlreadyActiveInTheCourse() {
@@ -32,5 +33,12 @@ class EnrolmentRulesTest {
         List<Enrolment> enrolments = List.of(new Enrolment("JAVA", EnrolmentStatus.ACTIVE));
 
         assertEquals(EnrolmentResult.ACCEPTED, rules.check(angular, enrolments));
+    }
+
+    @Test
+    void rejectsAStudentWhoIsStillStudyingThePrerequisite() {
+        List<Enrolment> enrolments = List.of(new Enrolment("JAVA", EnrolmentStatus.ACTIVE));
+
+        assertEquals(EnrolmentResult.PREREQUISITE_MISSING, rules.check(springBoot, enrolments));
     }
 }
