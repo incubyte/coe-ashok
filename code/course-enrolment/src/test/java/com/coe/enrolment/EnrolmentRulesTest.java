@@ -1,6 +1,7 @@
 package com.coe.enrolment;
 
 import java.util.List;
+import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
@@ -9,25 +10,27 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class EnrolmentRulesTest {
 
     private final EnrolmentRules rules = new EnrolmentRules();
+	private final Course java = new Course("JAVA", 30, Set.of());
+	private final Course angular = new Course("ANGULAR", 30, Set.of());
 
     @Test
     void rejectsAStudentWhoIsAlreadyActiveInTheCourse() {
         List<Enrolment> enrolments = List.of(new Enrolment("ANGULAR", EnrolmentStatus.ACTIVE));
 
-        assertEquals(EnrolmentResult.ALREADY_ENROLLED, rules.check("ANGULAR", enrolments));
+        assertEquals(EnrolmentResult.ALREADY_ENROLLED, rules.check(angular, enrolments));
     }
 
     @Test
     void acceptsAStudentWhoCompletedTheCourseBefore() {
         List<Enrolment> enrolments = List.of(new Enrolment("JAVA", EnrolmentStatus.COMPLETED));
 
-        assertEquals(EnrolmentResult.ACCEPTED, rules.check("JAVA", enrolments));
+        assertEquals(EnrolmentResult.ACCEPTED, rules.check(java, enrolments));
     }
 
     @Test
     void acceptsAStudentWhoIsActiveInADifferentCourse() {
         List<Enrolment> enrolments = List.of(new Enrolment("JAVA", EnrolmentStatus.ACTIVE));
 
-        assertEquals(EnrolmentResult.ACCEPTED, rules.check("ANGULAR", enrolments));
+        assertEquals(EnrolmentResult.ACCEPTED, rules.check(angular, enrolments));
     }
 }
