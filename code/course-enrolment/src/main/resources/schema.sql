@@ -4,3 +4,8 @@ create table if not exists enrolments (
     course_code varchar(50) not null,
     status varchar(20) not null
 );
+
+
+create unique index if not exists one_active_enrolment
+    on enrolments (course_code, student_id)
+    where status = 'ACTIVE';
