@@ -4,7 +4,7 @@ import java.util.List;
 
 public class EnrolmentRules {
 
-    public EnrolmentResult check(Course course, List<Enrolment> studentEnrolments) {
+    public EnrolmentResult check(Course course, List<Enrolment> studentEnrolments, int activeStudents) {
         if (hasEnrolment(course.code(), EnrolmentStatus.ACTIVE, studentEnrolments)) {
             return EnrolmentResult.ALREADY_ENROLLED;
         }
