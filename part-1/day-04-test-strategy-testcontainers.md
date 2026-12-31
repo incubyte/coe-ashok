@@ -1,6 +1,6 @@
 # Part 1 · Day 4 — Test Strategy - Unit vs Integration & Testcontainers
 
-**Date completed:** YYYY-MM-DD · **Time spent:** ~<hours>
+**Date completed:** 2026-12-31 · **Time spent:** ~6 hours
 
 ## Success criteria
 
@@ -8,17 +8,28 @@
 
 | Criterion (copied from the planner) | Done? | Evidence (link or section below) |
 | --- | --- | --- |
-| Gives a specific answer on what unit and integration tests cover | No | [Test strategy](#test-strategy) |
-| Tests domain rules with fast unit tests | No | [Enrolment rules](#enrolment-rules) |
-| Tests persistence with Testcontainers | No | [Repository on PostgreSQL](#repository-on-postgresql) |
-| Checks AI-suggested edge cases against the rules before keeping them | No | [AI edge cases](#ai-edge-cases) |
-| Explains the design at the right level of detail | No | [Modular monolith](#modular-monolith) |
+| Gives a specific answer on what unit and integration tests cover | Yes | [Test strategy](#test-strategy) |
+| Tests domain rules with fast unit tests | Yes | [Enrolment rules](#enrolment-rules) |
+| Tests persistence with Testcontainers | Yes | [Repository on PostgreSQL](#repository-on-postgresql) |
+| Checks AI-suggested edge cases against the rules before keeping them | Yes | [AI edge cases](#ai-edge-cases) |
+| Explains the design at the right level of detail | Yes | [Modular monolith](#modular-monolith) |
 
 ## Key learnings
 
 ### Test levels
 
-<!-- Unit, web slice, data slice and full backend: which bug does each one catch? -->
+I choose the test level by asking where the bug could be.
+
+| Where the bug is | Test | Example |
+| --- | --- | --- |
+| The decision | Unit | A 31st student gets a seat |
+| The reply | Web slice | The course is full, but the API replies 200 |
+| Saving or reading | Data slice | The count includes COMPLETED students |
+| Between the parts | Full backend | Each part works alone, but the app does not start |
+
+- **Unit tests** cover the rules. They need no Spring and no database, so I can write many.
+- **Integration tests** cover the connections: the web layer, the database, and the whole backend. A slice test is a small integration test for one layer.
+- I test each thing at the lowest level that can prove it, and I do not repeat it higher up.
 
 ## Exercises
 
@@ -53,32 +64,84 @@ The rules are checked in this order, so the student sees the most useful message
 
 ### Repository on PostgreSQL
 
-<!-- What the Testcontainers test proves, and why not H2. -->
+**Design:** one row per enrolment, not a list of courses inside each student. The database can then count the ACTIVE students and refuse duplicates.
+
+**Seats taken are counted, not stored.** A stored number could become wrong if one update is missed.
+
+**The last protection against duplicates:** if a student double-clicks Enrol, both requests can pass the rules before either one is saved. This index makes PostgreSQL refuse the second one, and still allows a completed course to be taken again:
+
+```sql
+create unique index if not exists one_active_enrolment
+    on enrolments (course_code, student_id)
+    where status = 'ACTIVE';
+```
+
+| Test | First result | After the change |
+| --- | --- | --- |
+| Refuses a second ACTIVE enrolment | Failed: PostgreSQL accepted both rows | Passes with the index |
+| Allows a completed course to be taken again | - | Passes |
+| Counts only ACTIVE students in the course | - | Passes |
+
+**Why not H2?** H2 is a different database, so it cannot prove what PostgreSQL does. For example, PostgreSQL refused the connection because Java sent the old time zone name `Asia/Calcutta`. The tests now run in UTC, so they behave the same on every laptop.
 
 ### AI edge cases
 
-| Claude Code suggested | Keep or reject? | Why |
+I asked Claude Code for untested edge cases, gave it my rules, and told it not to edit any files. I compared each suggestion with the rules before deciding.
+
+| Claude Code suggested | Decision | Why |
 | --- | --- | --- |
+| Already enrolled and prerequisite missing | Keep | No test covered the order of these two checks |
+| COMPLETED before, and ACTIVE in the same course now | Keep | No test had two rows for the same course |
+| Completed prerequisite is being retaken | Keep | A rule I had not written down: once completed, it stays completed |
+| Retaking a course that is full | Reject | The seat check does not use the student's history, so the "course is full" test covers it |
+| `java` and `JAVA` as course codes | Later | This is about cleaning the input, not an enrolment rule |
+| A course with negative seats | Later | This should be checked when a course is created |
 
 ### Test strategy
 
-<!-- One page: which test lives at which level, and why. -->
+**In short:** the rules are tested with many fast unit tests, the database with a few tests on real PostgreSQL, and the whole app with one or two tests.
+
+| Level | What it tests here | Why at this level | Tests now |
+| --- | --- | --- | --- |
+| Unit | Seat limit, duplicates, prerequisites, and the order of the checks | They only compare values | 17 |
+| Data slice | Refusing a duplicate, taking a course again, counting ACTIVE students | Only real PostgreSQL can prove these | 3 |
+| Web slice | Status codes and messages: 400, 404, 409 | The rules are already proved, so they can be faked | 0, planned with the endpoints |
+| Full backend | The app starts. Later, one complete enrolment | It proves the parts are connected | 1 |
+
+**What I do not test twice:** a full course is tested in the unit tests only. The web test will check the reply, not the rule again.
+
+**How I know a test is useful:** I ask which bug could get through if I deleted it. When I first added the seat check, it was before the other two checks, and all 9 tests still passed. I added two tests for the order, so this mistake is now caught.
+
+**Known risks:**
+
+- Two different students can take the last seat at the same moment. The index only stops the same student enrolling twice.
+- The rules and the database are tested separately. They are not connected by a service yet.
 
 ### Modular monolith
 
-<!-- Two-minute talk: why this app does not need separate services. -->
+**In short:** this app should stay one application, because separate services would add work without solving a problem we have.
+
+- **One database:** enrolling needs the course, the student's enrolments and the number of ACTIVE students together. In one application, they can be read and saved in one transaction.
+- **One small app:** separate services would need network calls, separate deployments and handling for when one of them is down.
+- **One team:** nobody needs to release courses and enrolments separately.
+
+**Modular** means the parts inside the application have clear jobs. The rules do not know about Spring or PostgreSQL, so I can change one part without breaking the others.
+
+**When I would change my mind:** if one part needed to grow much more than the rest, or if a separate team owned it.
 
 ### Later ideas
 
-<!-- Good ideas that are not part of today's planner. -->
+- A status for a student who stops a course halfway. It would free the seat, but not count as a completed prerequisite.
+- A maximum number of times a student can take the same course.
+- Store the number of seats taken, if counting becomes slow or to protect the last seat.
 
 ## Reflection
 
-<!-- 3 to 6 sentences of your own. -->
+Today I practised test-driven development again: a failing test first, then the code to make it pass. The most difficult part was the database design. I have designed NoSQL databases before, but this was my first SQL design. I wanted a structure that is easy to extend later, like the Open Closed Principle.
 
 ## AI use
 
-<!-- Yours to write: which tools, for what, and what you corrected in their output. -->
+I used AI for help with the design, code and notes. I decided the enrolment rules and reviewed each part before committing it.
 
 ## Open questions
 
