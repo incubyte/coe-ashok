@@ -84,4 +84,29 @@ class EnrolmentRulesTest {
     void reportsAMissingPrerequisiteEvenWhenTheCourseIsFull() {
         assertEquals(EnrolmentResult.PREREQUISITE_MISSING, rules.check(springBoot, List.of(), 30));
     }
+
+    @Test
+    void tellsAnActiveStudentTheyAreEnrolledEvenWhenAPrerequisiteIsMissing() {
+        List<Enrolment> enrolments = List.of(new Enrolment("SPRING_BOOT", EnrolmentStatus.ACTIVE));
+
+        assertEquals(EnrolmentResult.ALREADY_ENROLLED, rules.check(springBoot, enrolments, 0));
+    }
+
+    @Test
+    void rejectsAStudentWhoIsAlreadyRetakingTheCourse() {
+        List<Enrolment> enrolments = List.of(
+                new Enrolment("JAVA", EnrolmentStatus.COMPLETED),
+                new Enrolment("JAVA", EnrolmentStatus.ACTIVE));
+
+        assertEquals(EnrolmentResult.ALREADY_ENROLLED, rules.check(java, enrolments, 1));
+    }
+
+    @Test
+    void acceptsAStudentWhoIsRetakingACompletedPrerequisite() {
+        List<Enrolment> enrolments = List.of(
+                new Enrolment("JAVA", EnrolmentStatus.COMPLETED),
+                new Enrolment("JAVA", EnrolmentStatus.ACTIVE));
+
+        assertEquals(EnrolmentResult.ACCEPTED, rules.check(springBoot, enrolments, 0));
+    }
 }
