@@ -9,6 +9,6 @@ public class Course {
 	}
 
 	public boolean isFull(int activeStudents) {
-		return false;
+		return activeStudents >= seats;
 	}
 }
