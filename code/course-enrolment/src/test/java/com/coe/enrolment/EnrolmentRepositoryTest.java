@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.dao.DataIntegrityViolationException;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
@@ -23,5 +24,23 @@ class EnrolmentRepositoryTest {
 
         assertThrows(DataIntegrityViolationException.class,
                 () -> enrolments.saveAndFlush(new EnrolmentEntity("ravi", "JAVA", EnrolmentStatus.ACTIVE)));
+    }
+
+    @Test
+    void allowsAStudentToTakeACompletedCourseAgain() {
+        enrolments.saveAndFlush(new EnrolmentEntity("ravi", "JAVA", EnrolmentStatus.COMPLETED));
+        enrolments.saveAndFlush(new EnrolmentEntity("ravi", "JAVA", EnrolmentStatus.ACTIVE));
+
+        assertEquals(2, enrolments.count());
+    }
+
+    @Test
+    void countsOnlyActiveStudentsInTheCourse() {
+        enrolments.saveAndFlush(new EnrolmentEntity("ravi", "JAVA", EnrolmentStatus.ACTIVE));
+        enrolments.saveAndFlush(new EnrolmentEntity("priya", "JAVA", EnrolmentStatus.ACTIVE));
+        enrolments.saveAndFlush(new EnrolmentEntity("kumar", "JAVA", EnrolmentStatus.COMPLETED));
+        enrolments.saveAndFlush(new EnrolmentEntity("ravi", "ANGULAR", EnrolmentStatus.ACTIVE));
+
+        assertEquals(2, enrolments.countByCourseCodeAndStatus("JAVA", EnrolmentStatus.ACTIVE));
     }
 }
