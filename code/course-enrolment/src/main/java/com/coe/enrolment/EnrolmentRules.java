@@ -13,6 +13,9 @@ public class EnrolmentRules {
                 return EnrolmentResult.PREREQUISITE_MISSING;
             }
         }
+        if (course.isFull(activeStudents)) {
+            return EnrolmentResult.COURSE_FULL;
+        }
         return EnrolmentResult.ACCEPTED;
     }
 

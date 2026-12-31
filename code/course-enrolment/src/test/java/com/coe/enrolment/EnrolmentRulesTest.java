@@ -72,4 +72,16 @@ class EnrolmentRulesTest {
     void rejectsAStudentWhenTheCourseIsFull() {
         assertEquals(EnrolmentResult.COURSE_FULL, rules.check(java, List.of(), 30));
     }
+
+    @Test
+    void tellsAnActiveStudentTheyAreEnrolledEvenWhenTheCourseIsFull() {
+        List<Enrolment> enrolments = List.of(new Enrolment("JAVA", EnrolmentStatus.ACTIVE));
+
+        assertEquals(EnrolmentResult.ALREADY_ENROLLED, rules.check(java, enrolments, 30));
+    }
+
+    @Test
+    void reportsAMissingPrerequisiteEvenWhenTheCourseIsFull() {
+        assertEquals(EnrolmentResult.PREREQUISITE_MISSING, rules.check(springBoot, List.of(), 30));
+    }
 }
