@@ -13,7 +13,6 @@ class EnrolmentRulesTest {
 	private final Course java = new Course("JAVA", 30, Set.of());
 	private final Course angular = new Course("ANGULAR", 30, Set.of());
     private final Course springBoot = new Course("SPRING_BOOT", 30, Set.of("JAVA"));
-
     @Test
     void rejectsAStudentWhoIsAlreadyActiveInTheCourse() {
         List<Enrolment> enrolments = List.of(new Enrolment("ANGULAR", EnrolmentStatus.ACTIVE));
@@ -40,5 +39,33 @@ class EnrolmentRulesTest {
         List<Enrolment> enrolments = List.of(new Enrolment("JAVA", EnrolmentStatus.ACTIVE));
 
         assertEquals(EnrolmentResult.PREREQUISITE_MISSING, rules.check(springBoot, enrolments));
+    }
+
+    @Test
+    void acceptsAStudentWhoCompletedThePrerequisite() {
+        List<Enrolment> enrolments = List.of(new Enrolment("JAVA", EnrolmentStatus.COMPLETED));
+
+        assertEquals(EnrolmentResult.ACCEPTED, rules.check(springBoot, enrolments));
+    }
+
+    @Test
+    void rejectsAStudentWhoNeverTookThePrerequisite() {
+        assertEquals(EnrolmentResult.PREREQUISITE_MISSING, rules.check(springBoot, List.of()));
+    }
+
+    @Test
+    void rejectsAStudentWhoCompletedOnlyOneOfTwoPrerequisites() {
+        Course dataAccess = new Course("DATA_ACCESS", 30, Set.of("JAVA", "DATABASE"));
+        List<Enrolment> enrolments = List.of(new Enrolment("JAVA", EnrolmentStatus.COMPLETED));
+        assertEquals(EnrolmentResult.PREREQUISITE_MISSING, rules.check(dataAccess, enrolments));
+    }
+    @Test
+    void acceptsAStudentWhoCompletedBothPrerequisites() {
+        Course dataAccess = new Course("DATA_ACCESS", 30, Set.of("JAVA", "DATABASE"));
+        List<Enrolment> enrolments = List.of(
+                new Enrolment("JAVA", EnrolmentStatus.COMPLETED),
+                new Enrolment("DATABASE", EnrolmentStatus.COMPLETED));
+
+        assertEquals(EnrolmentResult.ACCEPTED, rules.check(dataAccess, enrolments));
     }
 }
